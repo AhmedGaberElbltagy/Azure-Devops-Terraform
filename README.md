@@ -146,12 +146,19 @@ repositories = {
 ## File Structure
 
 ```
-├── versions.tf              # Terraform & provider versions
-├── provider.tf              # Azure DevOps provider config
+├── provider.tf              # Terraform & provider configuration
 ├── variables.tf             # Input variable definitions
+├── main.tf                  # Module invocations
 ├── outputs.tf               # Output definitions
-├── projects.tf              # Project resources
-├── repositories.tf          # Repository resources
+├── modules/
+│   ├── project/             # Project module
+│   │   ├── main.tf          # Project resource
+│   │   ├── variables.tf     # Project inputs
+│   │   └── outputs.tf       # Project outputs
+│   └── repository/          # Repository module
+│       ├── main.tf          # Repository resource
+│       ├── variables.tf     # Repository inputs
+│       └── outputs.tf       # Repository outputs
 ├── terraform.tfvars.example # Example variable values
 ├── .terraformrc.example     # Air-gapped CLI config
 └── README.md                # This file

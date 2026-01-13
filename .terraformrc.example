@@ -1,0 +1,29 @@
+# Example Terraform CLI configuration for air-gapped environments
+# 
+# This file configures Terraform to use a local filesystem mirror
+# instead of downloading providers from the internet.
+#
+# SETUP INSTRUCTIONS:
+# 1. Copy this file to your Terraform config directory:
+#    - Windows: %APPDATA%\terraform.rc
+#    - Linux/macOS: ~/.terraformrc
+#
+# 2. Update the path below to match your local provider mirror location
+#
+# 3. Download the provider bundle on a machine with internet access and
+#    transfer it to the mirror directory (see README.md for details)
+
+provider_installation {
+  filesystem_mirror {
+    path    = "C:/terraform-providers"  # Change this to your mirror location
+    include = ["registry.terraform.io/*/*"]
+  }
+  
+  # Fallback to direct downloads (remove this block in true air-gapped environments)
+  # direct {
+  #   exclude = []
+  # }
+}
+
+# Disable checkpoint calls to HashiCorp (recommended for air-gapped)
+disable_checkpoint = true

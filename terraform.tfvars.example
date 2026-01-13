@@ -1,0 +1,22 @@
+# Terraform Variables
+# Copy this file to terraform.tfvars and update with your values
+
+
+org_service_url = "https://dev.azure.com/your-organization"
+
+
+personal_access_token = ""
+
+# Projects to create
+projects = {
+  "my-project" = {
+    description = "Project description"
+  }
+}
+
+# Additional repositories (each project gets a default repo automatically)
+repositories = {
+  "my-repo" = {
+    project_name = "my-project"
+  }
+}
